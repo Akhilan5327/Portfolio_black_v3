@@ -4,35 +4,47 @@ import { motion } from 'framer-motion';
 const experiences = [
   {
     company: 'Hexaware Technologies',
-    role: 'Associate Software Engineer',
+    role: 'Software Engineer L1',
     period: '2025 - Present',
-    description: ['Developed backend features using Oracle APEX and managed database logic.',
-                  'Built and integrated REST APIs with PLSQL, Java, Spring Boot, and React frontend.',
-                  'Used Git for version control, merging code and managing repositories.'],
-    tags: ['#Python', '#FastAPI', '#LangChain', '#RAG', '#Embeddings', '#LLMAPIs', '#Git']
+    description: [
+      'Developed Oracle APEX applications using SQL and PL/SQL.',
+      'Integrated Oracle AI Agents to build conversational chatbots for business information retrieval.',
+      'Developed REST APIs using ORDS with Bearer Token authentication and SSO.',
+      'Built OIC integrations (I041,I044,PRESTO-CRM) using Oracle Fusion REST APIs and BI Publisher.',
+      'Implemented XSLT transformations, error handling, and retry mechanisms.',
+      'Used Git for version control, merging code and managing repositories.',
+      'Handled testing, debugging, deployments, and production support.'
+    ],
+    tags: ['#Oracle APEX' ,'#OIC','#PLSQL', '#ORDS','#Java','#Spring', '#REST API', 
+      '#Python', '#FastAPI' , '#LangChain', '#RAG', '#LLMAPIs', '#Git' ,]
   },
   {
     company: 'InnovistAi Solutions Pvt Ltd',
     role: 'AI Engineer',
     period: 'April 2025 - June 2025',
-    description: ['Built automation solutions using LLM APIs, Google Cloud APIs, n8n, and Docker.',
-                  'Developed backend services with Node.js, Express.js, and managed code with Git.',
-                  'Explored AI-assisted development through vibe coding with ChatGPT and Claude AI.'],
-    tags: ['#React', '#JavaScript', '#TailwindCSS', '#FramerMotion']
+    description: [
+      'Built automation solutions using LLM APIs, Google Cloud APIs, n8n, and Docker.',
+      'Developed backend services with Node.js, Express.js, and managed code with Git.',
+      'Explored AI-assisted development through vibe coding with ChatGPT and Claude AI.'
+    ],
+    tags: ['#React', '#JavaScript', '#TailwindCSS', '#FramerMotion','#Embeddings',]
   }
 ];
 
 const certifications = [
+  "Claude Certified Architect - Professional",
+  "Claude Certified Architect - Foundations",
+  "Azure AI Apps and Agents Developer Associate",
   "Amazon Data Engineer Associate",
   "Oracle Apex Developer Professional",
-  "Data Bricks Gen AI agent",
   "Data bricks getting started with Data Engineering"
+
 ];
 
 const WorkExperience: React.FC = () => {
   return (
     <div className="py-20">
-      <motion.h2 
+      <motion.h2
         initial={{ opacity: 0, x: -10 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
@@ -41,9 +53,10 @@ const WorkExperience: React.FC = () => {
         Work Experience
       </motion.h2>
 
-      <div className="relative border-l border-white/[0.08] ml-4 pl-10 space-y-20">
+      {/* Timeline — fixed: consistent ml, pl, and node offset */}
+      <div className="relative ml-2 pl-8 border-l border-white/[0.08] space-y-20">
         {experiences.map((exp, idx) => (
-          <motion.div 
+          <motion.div
             key={exp.company}
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -51,17 +64,23 @@ const WorkExperience: React.FC = () => {
             transition={{ delay: idx * 0.1 }}
             className="relative"
           >
-            {/* Hollow Circle Node */}
-            <div className="absolute -left-[48.5px] top-1.5 w-3 h-3 rounded-full border border-white/20 bg-[#0A0A0A]" />
-            
-            <div className="flex flex-col gap-0.5 mb-4">
+            {/* Circle node — sits exactly on the border-l line */}
+            <div className="absolute -left-[37px] top-2 w-3 h-3 rounded-full border border-white/30 bg-[#0A0A0A]" />
+
+            <div className="flex flex-col gap-0.5 mb-1">
               <h3 className="text-2xl instrument-serif-regular text-[#F5F5F5]">{exp.company}</h3>
-              <p className="text-[#A1A1A1] text-xs font-normal opacity-50 uppercase tracking-[0.2em]">{exp.role}</p>
+              <p className="text-[#A1A1A1] text-xs font-normal opacity-100 uppercase tracking-[0.2em]">{exp.role}</p>
+              {/* Period — was missing from JSX */}
+              <p className="text-[10px] font-mono text-white/70 uppercase tracking-widest mt-1">{exp.period}</p>
             </div>
-            
-            <p className="max-w-xl text-[#A1A1A1] leading-relaxed mb-5 font-light text-sm md:text-base opacity-70">
-              {exp.description}
-            </p>
+
+            <ul className="max-w-xl mt-4 mb-5 space-y-1.5">
+              {exp.description.map((line, i) => (
+                <li key={i} className="text-[#A1A1A1] leading-relaxed font-light text-sm md:text-base opacity-100">
+                  {line}
+                </li>
+              ))}
+            </ul>
 
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               {exp.tags.map(tag => (
@@ -73,9 +92,9 @@ const WorkExperience: React.FC = () => {
           </motion.div>
         ))}
       </div>
-      
-      {/* Certifications Section */}
-      <motion.div 
+
+      {/* Certifications */}
+      <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
@@ -92,7 +111,7 @@ const WorkExperience: React.FC = () => {
               transition={{ delay: idx * 0.1 }}
               className="group border-b border-white/[0.05] pb-4 flex justify-between items-baseline"
             >
-              <span className="text-lg tiktok-sans-<uniquifier> text-[#A1A1A1] group-hover:text-[#F5F5F5] transition-colors duration-300">
+              <span className="text-lg text-[#A1A1A1] group-hover:text-[#F5F5F5] transition-colors duration-300">
                 {cert}
               </span>
               <span className="text-[9px] font-mono text-white/10 group-hover:text-white/30 transition-colors uppercase tracking-widest">Verified</span>

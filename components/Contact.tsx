@@ -29,10 +29,10 @@ const Contact: React.FC = () => {
             <p className="text-xs uppercase tracking-[0.2em] text-white/30">Follow me</p>
             <div className="flex gap-3">
               {[
-                { icon: <Github size={18} />, href: "#" },
-                { icon: <Linkedin size={18} />, href: "#" },
+                { icon: <Github size={18} />, href: "https://github.com/Akhilan5327" },
+                { icon: <Linkedin size={18} />, href: "https://www.linkedin.com/in/akhilananbudurai/" },
                 { icon: <Instagram size={18} />, href: "#" },
-                { icon: <Twitter size={18} />, href: "#" },
+                { icon: <Twitter size={18} />, href: "https://x.com/theakhilan" },
                 { icon: <Coffee size={18} />, href: "#" },
               ].map((social, i) => (
                 <a
@@ -89,7 +89,7 @@ const Contact: React.FC = () => {
       {/* Footer / Stats */}
       <div className="mt-32 pt-10 border-t border-white/5 space-y-2">
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] uppercase tracking-widest text-white/30 font-mono">
-          <span>Visitors: 3361</span>
+          <span>Visitors: 107</span>
           <span>Last visit: {new Date().toLocaleDateString()}, {new Date().toLocaleTimeString()}</span>
         </div>
         <p className="text-[10px] uppercase tracking-widest text-white/20">

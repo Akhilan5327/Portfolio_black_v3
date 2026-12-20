@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap" rel="stylesheet">
     <style>
       :root {
-        --bg-color: #0A0A0A;
+        --bg-color: #000000;
         --text-primary: #F5F5F5;
         --text-secondary: #A1A1A1;
         --accent: #FFFFFF;
@@ -35,17 +35,6 @@
         font-weight: 400;
         font-style: italic;
       }
-      .tiktok-sans-<uniquifier> {
-          font-family: "TikTok Sans", sans-serif;
-          font-optical-sizing: auto;
-          font-weight: <weight>;
-          font-style: normal;
-          font-variation-settings:
-            "slnt" 0,
-            "wdth" 100;
-      }
-
-      
       .font-mono {
         font-family: 'JetBrains Mono', monospace;
       }
@@ -54,7 +43,7 @@
         width: 6px;
       }
       ::-webkit-scrollbar-track {
-        background: #0A0A0A;
+        background: #000000;
       }
       ::-webkit-scrollbar-thumb {
         background: #1A1A1A;
@@ -63,20 +52,47 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #2A2A2A;
       }
+      /* Replace the existing marquee CSS with this */
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      @keyframes marquee-reverse {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0); }
+      }
+      .animate-marquee {
+        animation: marquee 20s linear infinite;
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .animate-marquee-reverse {
+        animation: marquee-reverse 20s linear infinite;
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .pause-on-hover:hover .animate-marquee,
+      .pause-on-hover:hover .animate-marquee-reverse {
+        animation-play-state: paused;
+      }
       /* Smooth Scrolling */
       html {
-        scroll-behavior: smooth;
+        scroll-behavior: auto;
       }
-      /* Marquee Animation - Much Faster Speeds (12s) */
+      /* Marquee Animation - Smooth GPU accelerated */
       @keyframes marquee {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
       }
       .animate-marquee {
-        animation: marquee 10s linear infinite;
+        animation: marquee 20s linear infinite;
+        will-change: transform;
       }
       .animate-marquee-reverse {
-        animation: marquee 10s linear infinite reverse;
+        animation: marquee 20s linear infinite reverse;
+        will-change: transform;
       }
       .pause-on-hover:hover .animate-marquee,
       .pause-on-hover:hover .animate-marquee-reverse {
